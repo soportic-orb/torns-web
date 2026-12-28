@@ -416,4 +416,158 @@
         // Sent without JavaScript: the page came back with the screen open.
         if (!sent.hidden) show()
     }
+
+    // ------------------------------------------------------------------
+    // «¿Tu centro ya está en Torns?» (partials/shortcodes/center-finder)
+    // Starts hidden: shown once the API answers (the panel switch is on).
+    // ------------------------------------------------------------------
+    const finder = document.querySelector('[data-center-finder]')
+    if (finder) {
+        const api = finder.dataset.api
+        const t = finder.dataset
+        const form = finder.querySelector('[data-cf-form]')
+        const input = finder.querySelector('[data-cf-input]')
+        const list = finder.querySelector('[data-cf-list]')
+        const result = finder.querySelector('[data-cf-result]')
+        const box = finder.querySelector('[data-cf-box]')
+        const icon = finder.querySelector('[data-cf-icon]')
+        const title = finder.querySelector('[data-cf-title]')
+        const body = finder.querySelector('[data-cf-body]')
+        const badges = finder.querySelector('[data-cf-badges]')
+        let items = []
+        let active = -1
+        let timer = null
+        let seq = 0
+
+        const ask = async (q) => {
+            const res = await fetch(`${api}?q=${encodeURIComponent(q)}`, { headers: { Accept: 'application/json' } })
+            if (res.status === 429) throw new Error('busy')
+            if (!res.ok) throw new Error(String(res.status))
+            return (await res.json()).results || []
+        }
+
+        // With the switch off the API answers 404 and the block stays hidden.
+        ask('').then(() => { finder.hidden = false }).catch(() => {})
+
+        const closeList = () => {
+            list.hidden = true
+            list.innerHTML = ''
+            input.setAttribute('aria-expanded', 'false')
+            active = -1
+        }
+
+        const showResult = (kind, center) => {
+            closeList()
+            const ok = kind === 'ok'
+            box.className = 'flex items-start gap-4 rounded-2xl border p-5 ' + (ok
+                ? 'border-emerald-200 bg-emerald-50'
+                : kind === 'busy' ? 'border-torns-ink/10 bg-white' : 'border-amber-200 bg-amber-50')
+            icon.className = 'flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-white ' + (ok ? 'bg-emerald-600' : 'bg-amber-500')
+            icon.innerHTML = ok
+                ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>'
+                : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>'
+            if (kind === 'ok') {
+                title.textContent = t.tOk
+                const [before, after] = t.tOkBody.split(':center')
+                body.textContent = ''
+                body.append(before || '')
+                const strong = document.createElement('strong')
+                strong.textContent = center.name
+                body.append(strong, after || '')
+            } else if (kind === 'none') {
+                title.textContent = t.tNone
+                body.textContent = t.tNoneBody
+            } else if (kind === 'busy') {
+                title.textContent = t.tBusy
+                body.textContent = ''
+            } else {
+                title.textContent = t.tNotFound
+                body.textContent = t.tNotFoundBody
+            }
+            badges.hidden = kind === 'busy'
+            result.hidden = false
+        }
+
+        const choose = (center) => {
+            input.value = center.name
+            showResult(center.has_users ? 'ok' : 'none', center)
+        }
+
+        const highlight = (i) => {
+            active = i
+            Array.from(list.children).forEach((li, n) => {
+                li.setAttribute('aria-selected', n === i ? 'true' : 'false')
+                li.classList.toggle('bg-torns-bg', n === i)
+            })
+        }
+
+        const render = () => {
+            list.innerHTML = ''
+            if (!items.length) { closeList(); return }
+            items.forEach((c, n) => {
+                const li = document.createElement('li')
+                li.id = `center-finder-opt-${n}`
+                li.setAttribute('role', 'option')
+                li.className = 'flex cursor-pointer items-baseline justify-between gap-4 border-t border-torns-ink/5 px-5 py-3 text-torns-ink first:border-t-0 hover:bg-torns-bg'
+                const name = document.createElement('span')
+                name.className = 'font-semibold'
+                name.textContent = c.name
+                li.append(name)
+                if (c.locality) {
+                    const place = document.createElement('span')
+                    place.className = 'shrink-0 text-sm text-torns-ink/50'
+                    place.textContent = c.locality
+                    li.append(place)
+                }
+                li.addEventListener('mousedown', (e) => { e.preventDefault(); choose(c) })
+                list.append(li)
+            })
+            list.hidden = false
+            input.setAttribute('aria-expanded', 'true')
+            active = -1
+        }
+
+        input.addEventListener('input', () => {
+            clearTimeout(timer)
+            result.hidden = true
+            const q = input.value.trim()
+            if (q.replace(/\s/g, '').length < 3) { items = []; closeList(); return }
+            timer = setTimeout(async () => {
+                const mine = ++seq
+                try {
+                    const found = await ask(q)
+                    if (mine !== seq) return
+                    items = found
+                    render()
+                } catch (err) {
+                    if (mine === seq && err.message === 'busy') showResult('busy')
+                }
+            }, 250)
+        })
+
+        input.addEventListener('keydown', (e) => {
+            if (list.hidden || !items.length) return
+            if (e.key === 'ArrowDown') { e.preventDefault(); highlight(Math.min(items.length - 1, active + 1)) }
+            else if (e.key === 'ArrowUp') { e.preventDefault(); highlight(Math.max(0, active - 1)) }
+            else if (e.key === 'Escape') closeList()
+            else if (e.key === 'Enter' && active >= 0) { e.preventDefault(); choose(items[active]) }
+        })
+        input.addEventListener('blur', () => setTimeout(closeList, 120))
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault()
+            clearTimeout(timer)
+            const q = input.value.trim()
+            if (q.replace(/\s/g, '').length < 3) return
+            const mine = ++seq
+            try {
+                const found = await ask(q)
+                if (mine !== seq) return
+                if (found.length) choose(found[0])
+                else showResult('notfound')
+            } catch (err) {
+                if (mine === seq) showResult(err.message === 'busy' ? 'busy' : 'notfound')
+            }
+        })
+    }
 })()
