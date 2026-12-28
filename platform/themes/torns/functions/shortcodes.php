@@ -332,6 +332,20 @@ app('events')->listen(RouteMatched::class, function (): void {
     });
 
     // ------------------------------------------------------------------
+    // 14b. Centre finder: «¿Tu centro ya está en Torns?»
+    // ------------------------------------------------------------------
+    add_shortcode('torns-center-finder', __('Torns: Center finder'), __('Search box that tells a visitor whether colleagues at their centre already use Torns'), function ($shortcode) {
+        return Theme::partial('shortcodes.center-finder', ['shortcode' => $shortcode]);
+    });
+
+    shortcode()->setAdminConfig('torns-center-finder', function (array $attributes) use ($textField) {
+        return ShortcodeForm::createFromArray($attributes)
+            ->add('eyebrow', TextField::class, $textField(__('Label')))
+            ->add('title', TextField::class, $textField(__('Title')))
+            ->add('subtitle', TextField::class, $textField(__('Subtitle')));
+    });
+
+    // ------------------------------------------------------------------
     // Generic page hero (interior pages)
     // ------------------------------------------------------------------
     add_shortcode('torns-page-hero', __('Torns: Page hero'), __('Generic hero for interior pages'), function ($shortcode) {

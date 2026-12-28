@@ -485,5 +485,22 @@
     "Avisos push cuando alguien se apunta a un turno a cubrir, te escribe o te comunica un cambio.": "Push abisuak norbait estali beharreko txanda batean izena ematen duenean, idazten dizunean edo aldaketa bat jakinarazten dizunean.",
     "En iPhone, Android y tableta, y en el navegador del ordenador.": "iPhonen, Androiden eta tabletan, eta ordenagailuko nabigatzailean.",
     "Modo oscuro para las guardias de noche.": "Modu iluna gaueko guardietarako.",
-    "Tú les ofreces una app que mejora sus cambios de turno. Tú obtienes un panel para gestionar tus centros, publicar turnos a cubrir y recibir los cambios, también desde el móvil.": "Zuk aplikazio bat eskaintzen diezu txanda-aldaketak hobetzen dituena. Zuk panel bat lortzen duzu zure zentroak kudeatzeko, estali beharreko txandak argitaratzeko eta aldaketak jasotzeko, mugikorretik ere bai."
+    "Tú les ofreces una app que mejora sus cambios de turno. Tú obtienes un panel para gestionar tus centros, publicar turnos a cubrir y recibir los cambios, también desde el móvil.": "Zuk aplikazio bat eskaintzen diezu txanda-aldaketak hobetzen dituena. Zuk panel bat lortzen duzu zure zentroak kudeatzeko, estali beharreko txandak argitaratzeko eta aldaketak jasotzeko, mugikorretik ere bai.",
+    "¿Tu centro ya está en Torns?": "Zure lantokia Torns-en dago jada?",
+    "¿Quieres saber si en tu centro ya están utilizando Torns?": "Jakin nahi duzu zure lantokian Torns erabiltzen ari diren?",
+    "Escribe el nombre de tu centro de trabajo y te diremos si hay compañer@s utilizando la app.": "Idatzi zure lantokiaren izena eta esango dizugu appa erabiltzen ari diren lankiderik dagoen.",
+    "¡Tienes compañer@s utilizando Torns en tu centro!": "Zure lantokian Torns erabiltzen ari diren lankideak dituzu!",
+    "Descarga la app, elige :center al registrarte y empieza a cambiar turnos con ell@s.": "Deskargatu appa, aukeratu :center erregistratzean eta hasi haiekin txandak aldatzen.",
+    "Todavía no hay nadie de tu centro en Torns": "Oraindik ez dago zure lantokiko inor Torns-en",
+    "Sé la primera persona: regístrate, añade tu centro e invita a tus compañer@s.": "Izan lehena: erregistratu, gehitu zure lantokia eta gonbidatu zure lankideak.",
+    "No encontramos ese centro en Torns": "Ez dugu lantoki hori Torns-en aurkitu",
+    "Puede que todavía no se haya registrado nadie. Sé la primera persona: regístrate, añade tu centro e invita a tus compañer@s.": "Agian oraindik ez da inor erregistratu. Izan lehena: erregistratu, gehitu zure lantokia eta gonbidatu zure lankideak.",
+    "Hay muchas búsquedas ahora mismo. Prueba de nuevo en un minuto.": "Bilaketa asko daude une honetan. Saiatu berriro minutu batean.",
+    "Nombre de tu centro de trabajo": "Zure lantokiaren izena",
+    "Ej.: Hospital del Mar": "Adib.: Hospital del Mar",
+    "Buscar": "Bilatu",
+    "Torns: Center finder": "Torns: Lantoki-bilatzailea",
+    "Search box that tells a visitor whether colleagues at their centre already use Torns": "Bisitariari bere lantokian Torns erabiltzen duen lankiderik dagoen esaten dion bilatzailea",
+    "Label": "Etiketa",
+    "Subtitle": "Azpititulua"
 }

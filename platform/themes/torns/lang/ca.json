@@ -485,5 +485,22 @@
     "Avisos push cuando alguien se apunta a un turno a cubrir, te escribe o te comunica un cambio.": "Avisos push quan algú s'apunta a un torn per cobrir, t'escriu o et comunica un canvi.",
     "En iPhone, Android y tableta, y en el navegador del ordenador.": "A iPhone, Android i tauleta, i al navegador de l'ordinador.",
     "Modo oscuro para las guardias de noche.": "Mode fosc per a les guàrdies de nit.",
-    "Tú les ofreces una app que mejora sus cambios de turno. Tú obtienes un panel para gestionar tus centros, publicar turnos a cubrir y recibir los cambios, también desde el móvil.": "Tu els ofereixes una app que millora els seus canvis de torn. Tu obtens un panell per gestionar els teus centres, publicar torns per cobrir i rebre els canvis, també des del mòbil."
+    "Tú les ofreces una app que mejora sus cambios de turno. Tú obtienes un panel para gestionar tus centros, publicar turnos a cubrir y recibir los cambios, también desde el móvil.": "Tu els ofereixes una app que millora els seus canvis de torn. Tu obtens un panell per gestionar els teus centres, publicar torns per cobrir i rebre els canvis, també des del mòbil.",
+    "¿Tu centro ya está en Torns?": "El teu centre ja és a Torns?",
+    "¿Quieres saber si en tu centro ya están utilizando Torns?": "Vols saber si al teu centre ja utilitzen Torns?",
+    "Escribe el nombre de tu centro de trabajo y te diremos si hay compañer@s utilizando la app.": "Escriu el nom del teu centre de treball i et direm si hi ha companys i companyes que utilitzen l'app.",
+    "¡Tienes compañer@s utilizando Torns en tu centro!": "Tens companys i companyes que utilitzen Torns al teu centre!",
+    "Descarga la app, elige :center al registrarte y empieza a cambiar turnos con ell@s.": "Descarrega l'app, tria :center en registrar-te i comença a canviar torns amb ells i elles.",
+    "Todavía no hay nadie de tu centro en Torns": "Encara no hi ha ningú del teu centre a Torns",
+    "Sé la primera persona: regístrate, añade tu centro e invita a tus compañer@s.": "Sigues la primera persona: registra't, afegeix el teu centre i convida els teus companys i companyes.",
+    "No encontramos ese centro en Torns": "No trobem aquest centre a Torns",
+    "Puede que todavía no se haya registrado nadie. Sé la primera persona: regístrate, añade tu centro e invita a tus compañer@s.": "Potser encara no s'hi ha registrat ningú. Sigues la primera persona: registra't, afegeix el teu centre i convida els teus companys i companyes.",
+    "Hay muchas búsquedas ahora mismo. Prueba de nuevo en un minuto.": "Ara mateix hi ha moltes cerques. Torna-ho a provar d'aquí a un minut.",
+    "Nombre de tu centro de trabajo": "Nom del teu centre de treball",
+    "Ej.: Hospital del Mar": "Ex.: Hospital del Mar",
+    "Buscar": "Cerca",
+    "Torns: Center finder": "Torns: Cercador de centres",
+    "Search box that tells a visitor whether colleagues at their centre already use Torns": "Cercador que diu al visitant si al seu centre ja hi ha companys que fan servir Torns",
+    "Label": "Etiqueta",
+    "Subtitle": "Subtítol"
 }
